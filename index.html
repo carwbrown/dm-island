@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEATHMATCH ISLAND — DM TOOLS</title>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --bg2: #1a1a1a;
+      --bg3: #252525;
+      --orange: #e8522a;
+      --orange-dim: #a33d1f;
+      --text: #e8e0d5;
+      --text-dim: #888;
+      --border: #333;
+      --danger: #ff4444;
+      --font: 'Courier New', Courier, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #0a0a0a;
+      border-bottom: 2px solid var(--orange);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 18px;
+      color: var(--orange);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    header .subtitle {
+      color: var(--text-dim);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #file-label {
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+
+    #save-status {
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      min-width: 50px;
+      text-align: right;
+    }
+
+    nav {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      padding: 0 20px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 12px;
+      letter-spacing: 2px;
+      padding: 12px 16px;
+      text-transform: uppercase;
+    }
+
+    nav button:hover { color: var(--text); }
+    nav button.active { border-bottom-color: var(--orange); color: var(--orange); }
+
+    main { padding: 20px; max-width: 1400px; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    label {
+      color: var(--text-dim);
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"], input[type="number"], textarea, select {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      padding: 6px 10px;
+      width: 100%;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--orange-dim);
+      outline: none;
+    }
+
+    textarea { resize: vertical; }
+
+    .btn {
+      background: var(--orange);
+      border: none;
+      border-radius: 3px;
+      color: #fff;
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      padding: 8px 16px;
+      text-transform: uppercase;
+    }
+
+    .btn:hover { background: var(--orange-dim); }
+    .btn-sm { padding: 4px 10px; font-size: 11px; }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+
+    .btn-ghost:hover { border-color: var(--orange-dim); color: var(--text); }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      color: var(--orange);
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+    .flex { display: flex; gap: 8px; align-items: center; }
+    .flex-wrap { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-12 { margin-bottom: 12px; }
+    .mb-16 { margin-bottom: 16px; }
+
+    .seg-control {
+      display: flex;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .seg-control button {
+      background: var(--bg3);
+      border: none;
+      border-right: 1px solid var(--border);
+      color: var(--text-dim);
+      cursor: pointer;
+      flex: 1;
+      font-family: var(--font);
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 8px 6px;
+      text-transform: uppercase;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    .seg-control button:last-child { border-right: none; }
+    .seg-control button.active { background: var(--orange); color: #fff; }
+    .seg-control button:hover:not(.active) { background: var(--bg2); color: var(--text); }
+
+    .dl-display {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+    }
+
+    .dl-part { text-align: center; }
+    .dl-value { font-size: 28px; color: var(--orange); line-height: 1; }
+    .dl-label { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
+    .dl-sep { font-size: 20px; color: var(--text-dim); padding: 0 4px; }
+    .dl-total .dl-value { color: var(--danger); font-size: 36px; }
+
+    .pdf-slot {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .pdf-slot-header {
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdf-slot-header input[type="text"] {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      letter-spacing: 1px;
+      width: auto;
+    }
+
+    .pdf-slot-header input[type="text"]:focus { outline: none; border: none; }
+
+    .pdf-slot iframe { display: block; width: 100%; height: 480px; border: none; background: #222; }
+
+    .pdf-empty {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .die-badge {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--orange);
+      display: inline-block;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 3px 8px;
+      min-width: 42px;
+      text-align: center;
+    }
+
+    .die-badge.kept { background: var(--orange-dim); color: #fff; border-color: var(--orange); }
+    .die-badge.discarded { opacity: 0.3; }
+
+    .result-box {
+      background: var(--bg3);
+      border: 2px solid var(--orange);
+      border-radius: 4px;
+      padding: 10px 16px;
+      text-align: center;
+    }
+
+    .result-num { font-size: 40px; color: var(--orange); line-height: 1; }
+    .result-label { font-size: 10px; color: var(--text-dim); letter-spacing: 2px; text-transform: uppercase; }
+
+    .dice-results {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+      min-height: 28px;
+    }
+
+    .tracker-row {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .tracker-name { flex: 1; font-size: 13px; }
+
+    .fatigue-circles, .injury-boxes {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tracker-label {
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .circle-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--orange-dim);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .circle-btn.filled { background: var(--orange); border-color: var(--orange); }
+
+    .box-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 2px;
+      border: 2px solid var(--orange-dim);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .box-btn.filled { background: #aa2222; border-color: var(--danger); }
+    .box-btn.death.filled { background: #440000; border-color: #ff0000; }
+
+    .npc-trait {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .npc-trait input[type="text"] { flex: 1; }
+
+    .node-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+
+    .node-header {
+      background: var(--bg3);
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      user-select: none;
+    }
+
+    .node-header:hover { background: #2a2a2a; }
+    .node-header.open { border-bottom-color: var(--border); }
+
+    .node-num { color: var(--orange-dim); font-size: 11px; min-width: 22px; }
+    .node-name { flex: 1; font-size: 13px; font-weight: bold; }
+
+    .node-dl {
+      background: var(--bg);
+      border: 1px solid var(--orange-dim);
+      border-radius: 3px;
+      color: var(--orange);
+      font-size: 11px;
+      padding: 2px 8px;
+    }
+
+    .node-type {
+      font-size: 11px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2px 8px;
+      color: var(--text-dim);
+    }
+
+    .node-type.risky { color: #e8a02a; border-color: #e8a02a55; }
+    .node-type.beast { color: #44aa88; border-color: #44aa8855; }
+    .node-type.redacted { color: #cc44cc; border-color: #cc44cc55; }
+
+    .node-chevron { color: var(--text-dim); font-size: 11px; }
+
+    .node-body { display: none; padding: 14px; }
+    .node-body.open { display: block; }
+
+    .node-section { margin-bottom: 12px; }
+    .node-section:last-child { margin-bottom: 0; }
+
+    .node-section-title {
+      color: var(--text-dim);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .node-section p, .node-section li { font-size: 13px; line-height: 1.6; }
+    .node-section ul { padding-left: 16px; }
+    .node-section li { margin-bottom: 2px; }
+
+    .node-note {
+      background: var(--bg3);
+      border-left: 3px solid var(--orange-dim);
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .read-aloud {
+      background: #141008;
+      border: 1px solid #5a4010;
+      border-left: 4px solid #c8902a;
+      border-radius: 3px;
+      color: #d4c090;
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.8;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      white-space: pre-wrap;
+    }
+
+    .read-aloud-label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #c8902a;
+      margin-bottom: 6px;
+    }
+
+    .read-aloud-edit {
+      display: none;
+      width: 100%;
+      background: #141008;
+      border: 1px solid #5a4010;
+      border-radius: 3px;
+      color: #d4c090;
+      font-style: italic;
+      font-size: 13px;
+      line-height: 1.8;
+      padding: 10px 14px;
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .read-aloud-edit:focus { outline: none; border-color: #c8902a; }
+
+    .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .rules-section { margin-bottom: 24px; }
+
+    .rules-section h2 {
+      color: var(--orange);
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rules-section h3 {
+      color: var(--text);
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+
+    .rules-section p, .rules-section li { font-size: 12px; line-height: 1.7; }
+    .rules-section ul { padding-left: 18px; margin-bottom: 6px; }
+    .rules-section li { margin-bottom: 3px; }
+
+    .rules-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .rules-table th {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--orange-dim);
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 6px 10px;
+      text-align: left;
+      text-transform: uppercase;
+    }
+
+    .rules-table td { border: 1px solid var(--border); padding: 6px 10px; }
+    .rules-table tr:hover td { background: var(--bg3); }
+
+    .scroll-area {
+      max-height: 75vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Deathmatch Island</h1>
+    <div class="subtitle">Production Control — DM Tools</div>
+  </div>
+  <div class="header-controls">
+    <span id="file-label">No session file</span>
+    <span id="save-status"></span>
+    <button class="btn btn-sm btn-ghost" onclick="openSession()">Open</button>
+    <button class="btn btn-sm btn-ghost" onclick="newSession()">New</button>
+    <button class="btn btn-sm" id="save-btn" onclick="fallbackSave()" style="display:none;">Save</button>
+  </div>
+</header>
+
+<nav id="tab-nav">
+  <button class="active" data-tab="session">Session</button>
+  <button data-tab="cast">Cast</button>
+  <button data-tab="docs">Docs</button>
+  <button data-tab="prod">Prod Bible</button>
+  <button data-tab="contest">Contest</button>
+  <button data-tab="nodes">Nodes</button>
+  <button data-tab="rules">Rules</button>
+</nav>
+
+<main>
+
+<!-- SESSION -->
+<section id="tab-session" class="tab-panel active">
+  <div class="grid-2">
+    <div>
+      <div class="card">
+        <div class="card-title">Island</div>
+        <div class="seg-control" id="island-selector">
+          <button class="active" data-value="1">Island 1<br><small style="opacity:0.7">The Cradle</small></button>
+          <button data-value="2">Island 2</button>
+          <button data-value="3">Island 3</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Phase</div>
+        <div class="seg-control" id="phase-selector">
+          <button class="active" data-value="Phase 1">Phase 1</button>
+          <button data-value="Phase 2">Phase 2</button>
+          <button data-value="Between Islands">Between Islands</button>
+          <button data-value="End Game">End Game</button>
+          <button data-value="REDACTED End Game" style="color:#cc44cc">REDACTED End Game</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Danger Level</div>
+        <div class="dl-display">
+          <div class="dl-part">
+            <div class="dl-value" id="dl-base">+4</div>
+            <div class="dl-label">Base</div>
+          </div>
+          <div class="dl-sep">+</div>
+          <div class="dl-part">
+            <input type="number" id="dl-modifier" value="0" min="-10" max="20"
+              style="width:60px;text-align:center;font-size:20px;padding:4px;">
+            <div class="dl-label">Modifier</div>
+          </div>
+          <div class="dl-sep">=</div>
+          <div class="dl-part dl-total">
+            <div class="dl-value" id="dl-total">+4</div>
+            <div class="dl-label">Total DL</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:11px;color:var(--text-dim);">
+          Base override:
+          <input type="number" id="dl-base-override" placeholder="island default"
+            style="width:90px;display:inline-block;margin-left:6px;">
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">Session Notes</div>
+        <textarea id="session-notes" style="min-height:200px;width:100%;"
+          placeholder="Scene notes, contestant status, plot threads, follower counts..."></textarea>
+      </div>
+      <div class="card">
+        <div class="card-title">Session Log</div>
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:8px;">Paste rough notes after each session. Run /session-debrief to update living docs.</div>
+        <textarea id="session-log" style="min-height:160px;width:100%;"
+          placeholder="Rough session notes — what happened, who died, what changed on the island..."></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAST -->
+<section id="tab-cast" class="tab-panel">
+  <div class="grid-2" id="cast-slots"></div>
+</section>
+
+<!-- DOCS -->
+<section id="tab-docs" class="tab-panel">
+  <div class="mb-16">
+    <div style="color:var(--orange);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Island Documents</div>
+    <div class="grid-3" id="docs-island-slots"></div>
+  </div>
+  <div class="mb-16">
+    <div style="color:var(--orange);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Cast / NPC Sheets</div>
+    <div class="grid-4" id="docs-cast-slots"></div>
+  </div>
+  <div>
+    <div style="color:var(--orange);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Other References</div>
+    <div class="grid-4" id="docs-other-slots"></div>
+  </div>
+</section>
+
+<!-- PRODUCTION BIBLE -->
+<section id="tab-prod" class="tab-panel">
+  <div class="grid-2">
+    <div>
+
+      <div class="card">
+        <div class="card-title">Production Rolls</div>
+        <table class="rules-table" style="margin-top:0;">
+          <tr><th>Decision</th><th>Die</th><th>Result</th><th>Outcome</th></tr>
+          <tr><td>Cast</td><td>d4</td><td>2</td><td>Cast B — Three Defences of Coerced Conflict</td></tr>
+          <tr><td>Competitors</td><td>d4+4</td><td>8</td><td>Full cast of 8</td></tr>
+          <tr><td>Break the Game</td><td>d12</td><td>7</td><td>Competitor #7 is the plant</td></tr>
+          <tr><td>Island Tone</td><td>2d6</td><td>7</td><td>Survivor tension — spectacle over paranoia</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Host</div>
+        <div style="margin-bottom:10px;">
+          <label>Name</label>
+          <input type="text" id="host-name" placeholder="e.g. Maximilian Voss">
+        </div>
+        <div style="margin-bottom:10px;">
+          <label>Notes</label>
+          <textarea id="host-notes" rows="3" placeholder="Ruby Rod energy — loud, flamboyant, genuinely entertained by suffering. 90s satellite TV. Knows exactly how bad this is and loves it."></textarea>
+        </div>
+        <div>
+          <label>Production Notes</label>
+          <textarea id="prod-notes" rows="4" placeholder="Production details, costume decisions, world details..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Open Questions</div>
+        <div id="open-questions"></div>
+      </div>
+
+    </div>
+    <div>
+
+      <div class="card">
+        <div class="card-title">Cast B — NPC Roster</div>
+        <div id="npc-roster" class="scroll-area" style="max-height:60vh;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Node Assignments</div>
+        <table class="rules-table" style="margin-top:0;">
+          <tr><th>Quadrant</th><th>Nodes</th><th>Alliance</th><th>Key NPCs</th></tr>
+          <tr>
+            <td style="color:#e8a02a">Southeast</td>
+            <td>1, 5, 6</td>
+            <td>The Reborn</td>
+            <td>Callisto, Pratima</td>
+          </tr>
+          <tr>
+            <td style="color:#44aa88">Center</td>
+            <td>7, 8, 9</td>
+            <td>The Tontine</td>
+            <td>Galloway, Graves</td>
+          </tr>
+          <tr>
+            <td style="color:#4488cc">Northwest</td>
+            <td>12, 14</td>
+            <td>Alpha Alliance</td>
+            <td>Sunday, Nazanin</td>
+          </tr>
+          <tr>
+            <td style="color:#cc44cc">Roaming</td>
+            <td>All</td>
+            <td>—</td>
+            <td>Burchard</td>
+          </tr>
+          <tr>
+            <td style="color:var(--text-dim)">Challenge</td>
+            <td>2, 4, 11</td>
+            <td>No cast</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td style="color:#cc44cc">REDACTED</td>
+            <td>3, 10, 13</td>
+            <td>No cast</td>
+            <td>—</td>
+          </tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTEST -->
+<section id="tab-contest" class="tab-panel">
+  <div class="grid-2" style="margin-bottom:12px;">
+    <div>
+      <div class="card">
+        <div class="card-title">NPC Dice Pool</div>
+        <div id="npc-traits"></div>
+        <button class="btn btn-sm btn-ghost mb-12" onclick="addNpcTrait()">+ Add Trait Die</button>
+        <div class="flex" style="gap:12px;">
+          <button class="btn" onclick="rollNpc()">Roll NPC</button>
+          <div class="result-box" style="flex:1;padding:8px 12px;">
+            <div class="result-num" id="npc-result">—</div>
+            <div class="result-label">NPC Target (highest + DL)</div>
+          </div>
+        </div>
+        <div class="dice-results" id="npc-dice-results"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title">Player Dice Pools</div>
+        <div id="player-pools"></div>
+        <button class="btn btn-sm btn-ghost" onclick="addPlayer()">+ Add Player</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Outcome Tracker</div>
+    <div id="outcome-tracker"></div>
+    <button class="btn btn-sm btn-ghost" style="margin-top:4px;" onclick="addTrackerRow()">+ Add Contestant</button>
+  </div>
+</section>
+
+<!-- NODES -->
+<section id="tab-nodes" class="tab-panel">
+  <div style="margin-bottom:12px;display:flex;align-items:center;gap:16px;">
+    <div style="color:var(--orange);font-size:13px;letter-spacing:3px;text-transform:uppercase;">Island 1 — The Cradle</div>
+    <div style="font-size:12px;color:var(--text-dim);">Base DL <span style="color:var(--orange);font-size:16px;">+4</span></div>
+    <button class="btn btn-sm btn-ghost" id="expand-all-btn" onclick="toggleAllNodes()">Expand All</button>
+  </div>
+  <div id="nodes-list" class="scroll-area"></div>
+</section>
+
+<!-- RULES -->
+<section id="tab-rules" class="tab-panel">
+  <div class="rules-grid">
+    <div>
+      <div class="rules-section">
+        <h2>Core Resolution</h2>
+        <p>Build a pool, roll all dice. <strong>Sum your top 2 non-d4 dice</strong> + highest d4 from acquisitions. Compare to NPC target.</p>
+        <h3>Your Pool</h3>
+        <ul>
+          <li><strong>Name Die</strong> — always in pool (d6 base)</li>
+          <li><strong>Capability Die</strong> — add if using a relevant capability</li>
+          <li><strong>Occupation Die</strong> — add if occupation applies</li>
+          <li><strong>Acquisition d4s</strong> — roll 1/2/3 d4s per tier; add only the highest</li>
+          <li><strong>Trust</strong> — spend to add a copy of an ally's Name die</li>
+        </ul>
+        <h3>NPC Target</h3>
+        <p>Roll all NPC trait dice. Keep single highest. Add current Danger Level = target.</p>
+      </div>
+
+      <div class="rules-section">
+        <h2>Name Die Upgrades</h2>
+        <table class="rules-table">
+          <tr><th>Followers</th><th>Name Die</th></tr>
+          <tr><td>&lt; 400k</td><td>d6</td></tr>
+          <tr><td>400k</td><td>d8</td></tr>
+          <tr><td>800k</td><td>d10</td></tr>
+          <tr><td>1.6M</td><td>d12</td></tr>
+        </table>
+      </div>
+
+      <div class="rules-section">
+        <h2>Capabilities</h2>
+        <table class="rules-table">
+          <tr><th>Capability</th><th>Use When</th></tr>
+          <tr><td>Social Game</td><td>Convincing, connecting, reading people</td></tr>
+          <tr><td>Snake Mode</td><td>Deceiving, manipulating, betraying</td></tr>
+          <tr><td>Challenge Beast</td><td>Physical feats, endurance, combat</td></tr>
+          <tr><td>Deathmatch</td><td>Lethal violence — killing competitors</td></tr>
+          <tr><td style="color:#cc44cc">REDACTED</td><td style="color:#cc44cc">Restricted access only</td></tr>
+        </table>
+      </div>
+
+      <div class="rules-section">
+        <h2>Acquisitions</h2>
+        <ul>
+          <li><strong>Tier 1:</strong> Roll 1d4 — add to total</li>
+          <li><strong>Tier 2:</strong> Roll 2d4 — add highest to total</li>
+          <li><strong>Tier 3:</strong> Roll 3d4 — add highest to total</li>
+        </ul>
+        <p style="margin-top:6px;color:var(--text-dim);font-size:11px;">One acquisition per contest. Choose before rolling.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="rules-section">
+        <h2>Fatigue &amp; Injury</h2>
+        <h3>Fatigue (3 circles)</h3>
+        <ul>
+          <li>Marked when narrated or forced by contest outcome</li>
+          <li>All 3 filled → must mark an Injury instead</li>
+          <li>Restored at safe rest opportunities</li>
+        </ul>
+        <h3>Injuries (4 boxes)</h3>
+        <ul>
+          <li>Each injury → choose an <strong>Advance</strong></li>
+          <li>4th injury = <strong>Death</strong></li>
+        </ul>
+      </div>
+
+      <div class="rules-section">
+        <h2>Trust</h2>
+        <ul>
+          <li><strong>Bolster:</strong> add a copy of ally's Name die to your pool</li>
+          <li><strong>Protect:</strong> block harm directed at that ally</li>
+          <li><strong>Follow:</strong> add your die to an ally's pool</li>
+        </ul>
+        <p style="margin-top:6px;color:var(--text-dim);font-size:11px;">Built through intimate conversation prompts.</p>
+      </div>
+
+      <div class="rules-section">
+        <h2>Danger Level</h2>
+        <table class="rules-table">
+          <tr><th>DL</th><th>Context</th></tr>
+          <tr><td>+3</td><td>Low — Radio Mast, Crashed Plane</td></tr>
+          <tr><td>+4</td><td>Standard — Island 1 base</td></tr>
+          <tr><td>+5</td><td>Elevated — Blinking Light, Lighthouse, Compound…</td></tr>
+          <tr><td>+6</td><td>Extreme — Stadium</td></tr>
+        </table>
+      </div>
+
+      <div class="rules-section">
+        <h2>Node Types</h2>
+        <table class="rules-table">
+          <tr><th>Type</th><th>Notes</th></tr>
+          <tr><td style="color:#e8a02a">RISKY</td><td>Cast encounter with complications</td></tr>
+          <tr><td style="color:#44aa88">Challenge Beast</td><td>Physical contest; EXHAUSTING</td></tr>
+          <tr><td style="color:#cc44cc">REDACTED</td><td>REDACTED capability required</td></tr>
+          <tr><td>Cast Encounter</td><td>NPC interaction / social</td></tr>
+        </table>
+      </div>
+
+      <div class="rules-section">
+        <h2>Scout Bonuses</h2>
+        <ul>
+          <li>Radio Mast: panoramic view → d8 Advantage for Scout</li>
+          <li>VIP Landing: monitor wall → d10 Advantage for Scout</li>
+          <li>VIP Landing: 1892 audience figures → all competitors +1 REDACTED die</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script type="module">
+const ISLAND_BASE_DL = { 1: 4, 2: 4, 3: 4 };
+const DIE_SIZES = ['d4', 'd6', 'd8', 'd10', 'd12', 'd20'];
+const hasFileApi = 'showSaveFilePicker' in window;
+
+// ── State ─────────────────────────────────────────────────────────────────────
+const state = {
+  island: 1,
+  phase: 'Phase 1',
+  dlModifier: 0,
+  dlBaseOverride: null,
+  sessionNotes: '',
+  castSlots: Array.from({ length: 8 }, (_, i) => ({ label: `Player ${i + 1}`, url: null })),
+  docsIsland: Array.from({ length: 3 }, (_, i) => ({ label: `Island ${i + 1}`, url: null })),
+  docsCast: Array.from({ length: 4 }, (_, i) => ({ label: `Cast/NPC ${i + 1}`, url: null })),
+  docsOther: Array.from({ length: 4 }, (_, i) => ({ label: `Reference ${i + 1}`, url: null })),
+  npcTraits: [{ name: 'Trait', die: 'd6' }],
+  players: [{ name: 'Player 1', nameDie: 'd6', capDie: 'd6', occDie: '', acqTier: 0 }],
+  trackerRows: [{ name: 'Player 1', fatigue: 0, injuries: 0 }],
+  prodAnswers: [],
+  hostName: '',
+  hostNotes: '',
+  prodNotes: 'Competitor uniforms: goldenrod singlets.',
+  nodeReadAloud: {},
+  sessionLog: '',
+};
+
+// ── File persistence ──────────────────────────────────────────────────────────
+let fileHandle = null;
+let saveTimer = null;
+
+function serializeState() {
+  const s = JSON.parse(JSON.stringify(state));
+  [...s.castSlots, ...s.docsIsland, ...s.docsCast, ...s.docsOther]
+    .forEach(slot => { slot.url = null; });
+  return s;
+}
+
+function setFileLabel(name) {
+  document.getElementById('file-label').textContent = name ?? 'No session file';
+}
+
+function setSaveStatus(msg) {
+  const el = document.getElementById('save-status');
+  el.textContent = msg;
+  if (msg) setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2000);
+}
+
+async function writeHandle() {
+  if (!fileHandle) return;
+  try {
+    const writable = await fileHandle.createWritable();
+    await writable.write(JSON.stringify(serializeState(), null, 2));
+    await writable.close();
+    setSaveStatus('Saved');
+  } catch (e) {
+    setSaveStatus('Save failed');
+  }
+}
+
+function saveState() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(writeHandle, 400);
+}
+
+window.newSession = async () => {
+  if (!hasFileApi) { fallbackSave(); return; }
+  try {
+    fileHandle = await window.showSaveFilePicker({
+      suggestedName: 'session.json',
+      types: [{ description: 'Session JSON', accept: { 'application/json': ['.json'] } }],
+    });
+    setFileLabel(fileHandle.name);
+    await writeHandle();
+  } catch (e) { /* cancelled */ }
+};
+
+window.openSession = async () => {
+  if (!hasFileApi) { fallbackLoad(); return; }
+  try {
+    const [handle] = await window.showOpenFilePicker({
+      types: [{ description: 'Session JSON', accept: { 'application/json': ['.json'] } }],
+    });
+    const file = await handle.getFile();
+    const loaded = JSON.parse(await file.text());
+    Object.assign(state, loaded);
+    [...state.castSlots, ...state.docsIsland, ...state.docsCast, ...state.docsOther]
+      .forEach(slot => { slot.url = null; });
+    fileHandle = handle;
+    setFileLabel(handle.name);
+    renderAll();
+  } catch (e) { /* cancelled */ }
+};
+
+window.fallbackSave = () => {
+  const blob = new Blob([JSON.stringify(serializeState(), null, 2)], { type: 'application/json' });
+  const a = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(blob),
+    download: 'session.json',
+  });
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+function fallbackLoad() {
+  const inp = Object.assign(document.createElement('input'), { type: 'file', accept: '.json' });
+  inp.addEventListener('change', async e => {
+    try {
+      const loaded = JSON.parse(await e.target.files[0].text());
+      Object.assign(state, loaded);
+      [...state.castSlots, ...state.docsIsland, ...state.docsCast, ...state.docsOther]
+        .forEach(slot => { slot.url = null; });
+      renderAll();
+    } catch (e) { alert('Could not read session file.'); }
+  });
+  inp.click();
+}
+
+if (!hasFileApi) document.getElementById('save-btn').style.display = '';
+
+// ── Tabs ──────────────────────────────────────────────────────────────────────
+document.getElementById('tab-nav').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  const id = btn.dataset.tab;
+  document.querySelectorAll('#tab-nav button').forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${id}`));
+});
+
+// ── Segmented controls ────────────────────────────────────────────────────────
+function segControl(id, onChange) {
+  document.getElementById(id).addEventListener('click', e => {
+    const btn = e.target.closest('button[data-value]');
+    if (!btn) return;
+    document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('active', b === btn));
+    onChange(btn.dataset.value);
+  });
+}
+
+// ── SESSION ───────────────────────────────────────────────────────────────────
+function updateDL() {
+  const base = state.dlBaseOverride ?? ISLAND_BASE_DL[state.island];
+  const total = base + state.dlModifier;
+  document.getElementById('dl-base').textContent = `+${base}`;
+  document.getElementById('dl-total').textContent = (total >= 0 ? '+' : '') + total;
+}
+
+segControl('island-selector', v => { state.island = parseInt(v); updateDL(); saveState(); });
+segControl('phase-selector', v => { state.phase = v; saveState(); });
+
+document.getElementById('dl-modifier').addEventListener('input', e => {
+  state.dlModifier = parseInt(e.target.value) || 0;
+  updateDL(); saveState();
+});
+
+document.getElementById('dl-base-override').addEventListener('input', e => {
+  const v = e.target.value.trim();
+  state.dlBaseOverride = v ? parseInt(v) : null;
+  updateDL(); saveState();
+});
+
+document.getElementById('session-notes').addEventListener('input', e => {
+  state.sessionNotes = e.target.value;
+  saveState();
+});
+
+document.getElementById('session-log').addEventListener('input', e => {
+  state.sessionLog = e.target.value;
+  saveState();
+});
+
+// ── PDF slots ─────────────────────────────────────────────────────────────────
+function makePdfSlot(slot) {
+  const wrap = document.createElement('div');
+  wrap.className = 'pdf-slot';
+
+  const hdr = document.createElement('div');
+  hdr.className = 'pdf-slot-header';
+
+  const nameIn = document.createElement('input');
+  nameIn.type = 'text';
+  nameIn.value = slot.label;
+  nameIn.addEventListener('input', e => { slot.label = e.target.value; saveState(); });
+
+  const loadBtn = document.createElement('button');
+  loadBtn.className = 'btn btn-sm';
+  loadBtn.textContent = 'Load PDF';
+
+  const clearBtn = document.createElement('button');
+  clearBtn.className = 'btn btn-sm btn-ghost';
+  clearBtn.textContent = 'Clear';
+
+  hdr.append(nameIn, loadBtn, clearBtn);
+
+  const body = document.createElement('div');
+
+  function render() {
+    body.innerHTML = '';
+    if (slot.url) {
+      const iframe = document.createElement('iframe');
+      iframe.src = slot.url;
+      body.appendChild(iframe);
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'pdf-empty';
+      empty.textContent = 'No PDF loaded';
+      body.appendChild(empty);
+    }
+  }
+
+  loadBtn.addEventListener('click', () => {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'application/pdf';
+    inp.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (slot.url) URL.revokeObjectURL(slot.url);
+      slot.url = URL.createObjectURL(file);
+      render();
+    });
+    inp.click();
+  });
+
+  clearBtn.addEventListener('click', () => {
+    if (slot.url) URL.revokeObjectURL(slot.url);
+    slot.url = null;
+    render();
+  });
+
+  render();
+  wrap.append(hdr, body);
+  return wrap;
+}
+
+function renderSlots(containerId, slots) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  slots.forEach(s => c.appendChild(makePdfSlot(s)));
+}
+
+// ── Die rolling ───────────────────────────────────────────────────────────────
+function roll(notation) {
+  return Math.floor(Math.random() * parseInt(notation.slice(1))) + 1;
+}
+
+// ── CONTEST — NPC ─────────────────────────────────────────────────────────────
+function renderNpcTraits() {
+  const c = document.getElementById('npc-traits');
+  c.innerHTML = '';
+  state.npcTraits.forEach((trait, i) => {
+    const row = document.createElement('div');
+    row.className = 'npc-trait';
+
+    const name = document.createElement('input');
+    name.type = 'text';
+    name.value = trait.name;
+    name.placeholder = 'Trait name';
+    name.addEventListener('input', e => { trait.name = e.target.value; saveState(); });
+
+    const sel = document.createElement('select');
+    sel.style.width = '70px';
+    DIE_SIZES.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d; opt.textContent = d;
+      if (d === trait.die) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', e => { trait.die = e.target.value; saveState(); });
+
+    const del = document.createElement('button');
+    del.className = 'btn btn-sm btn-ghost';
+    del.textContent = 'Remove';
+    del.addEventListener('click', () => {
+      state.npcTraits.splice(i, 1);
+      saveState(); renderNpcTraits();
+    });
+
+    row.append(name, sel, del);
+    c.appendChild(row);
+  });
+}
+
+window.addNpcTrait = () => {
+  state.npcTraits.push({ name: 'Trait', die: 'd6' });
+  saveState(); renderNpcTraits();
+};
+
+window.rollNpc = () => {
+  if (!state.npcTraits.length) return;
+  const rolls = state.npcTraits.map(t => ({ label: t.name, die: t.die, val: roll(t.die) }));
+  const highest = Math.max(...rolls.map(r => r.val));
+  const dl = (state.dlBaseOverride ?? ISLAND_BASE_DL[state.island]) + state.dlModifier;
+  const target = highest + dl;
+
+  document.getElementById('npc-result').textContent = target;
+
+  const res = document.getElementById('npc-dice-results');
+  res.innerHTML = '';
+  rolls.forEach(r => {
+    const b = document.createElement('span');
+    b.className = 'die-badge' + (r.val === highest ? ' kept' : ' discarded');
+    b.title = r.label;
+    b.textContent = `${r.die}:${r.val}`;
+    res.appendChild(b);
+  });
+  const dlBadge = document.createElement('span');
+  dlBadge.className = 'die-badge';
+  dlBadge.style.color = 'var(--danger)';
+  dlBadge.textContent = `DL:+${dl}`;
+  res.appendChild(dlBadge);
+};
+
+// ── CONTEST — Players ─────────────────────────────────────────────────────────
+function renderPlayers() {
+  const c = document.getElementById('player-pools');
+  c.innerHTML = '';
+
+  state.players.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.marginBottom = '12px';
+
+    const hdr = document.createElement('div');
+    hdr.className = 'flex mb-8';
+
+    const nameIn = document.createElement('input');
+    nameIn.type = 'text';
+    nameIn.value = p.name;
+    nameIn.addEventListener('input', e => { p.name = e.target.value; saveState(); syncTrackerNames(); });
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'btn btn-sm btn-ghost';
+    delBtn.textContent = 'Remove';
+    delBtn.addEventListener('click', () => {
+      state.players.splice(i, 1);
+      saveState(); renderPlayers();
+    });
+    hdr.append(nameIn, delBtn);
+
+    const diceRow = document.createElement('div');
+    diceRow.className = 'flex-wrap mb-8';
+
+    function dieSelector(lbl, val, key, withEmpty) {
+      const wrap = document.createElement('div');
+      const label = document.createElement('label');
+      label.textContent = lbl;
+      const sel = document.createElement('select');
+      sel.style.width = '70px';
+      if (withEmpty) {
+        const opt = document.createElement('option');
+        opt.value = ''; opt.textContent = '—';
+        if (!val) opt.selected = true;
+        sel.appendChild(opt);
+      }
+      DIE_SIZES.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d; opt.textContent = d;
+        if (d === val) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', e => { p[key] = e.target.value; saveState(); });
+      wrap.append(label, sel);
+      return wrap;
+    }
+
+    const acqWrap = document.createElement('div');
+    const acqLbl = document.createElement('label');
+    acqLbl.textContent = 'Acq Tier';
+    const acqSel = document.createElement('select');
+    acqSel.style.width = '60px';
+    [0, 1, 2, 3].forEach(t => {
+      const opt = document.createElement('option');
+      opt.value = t; opt.textContent = t === 0 ? '—' : `T${t}`;
+      if (t === p.acqTier) opt.selected = true;
+      acqSel.appendChild(opt);
+    });
+    acqSel.addEventListener('change', e => { p.acqTier = parseInt(e.target.value); saveState(); });
+    acqWrap.append(acqLbl, acqSel);
+
+    diceRow.append(
+      dieSelector('Name Die', p.nameDie, 'nameDie', false),
+      dieSelector('Capability', p.capDie, 'capDie', false),
+      dieSelector('Occupation', p.occDie, 'occDie', true),
+      acqWrap,
+    );
+
+    const rollRow = document.createElement('div');
+    rollRow.className = 'flex';
+
+    const rollBtn = document.createElement('button');
+    rollBtn.className = 'btn btn-sm';
+    rollBtn.textContent = 'Roll';
+
+    const resultBox = document.createElement('div');
+    resultBox.className = 'result-box';
+    resultBox.style.cssText = 'flex:1;padding:6px 12px;';
+
+    const resultNum = document.createElement('div');
+    resultNum.className = 'result-num';
+    resultNum.style.fontSize = '28px';
+    resultNum.textContent = '—';
+
+    const resultLbl = document.createElement('div');
+    resultLbl.className = 'result-label';
+    resultLbl.textContent = 'Top 2 + best d4';
+
+    resultBox.append(resultNum, resultLbl);
+    rollRow.append(rollBtn, resultBox);
+
+    const diceResults = document.createElement('div');
+    diceResults.className = 'dice-results';
+
+    rollBtn.addEventListener('click', () => {
+      const mainDice = [p.nameDie, p.capDie, p.occDie].filter(Boolean);
+      const mainRolls = mainDice.map(d => ({ die: d, val: roll(d) }))
+        .sort((a, b) => b.val - a.val);
+
+      const top2Sum = mainRolls.slice(0, 2).reduce((s, r) => s + r.val, 0);
+
+      const acqRolls = Array.from({ length: p.acqTier }, () => roll('d4'));
+      const bestAcq = acqRolls.length ? Math.max(...acqRolls) : 0;
+      const bestAcqIdx = acqRolls.indexOf(bestAcq);
+
+      resultNum.textContent = top2Sum + bestAcq;
+
+      diceResults.innerHTML = '';
+      mainRolls.forEach((r, idx) => {
+        const b = document.createElement('span');
+        b.className = 'die-badge' + (idx < 2 ? ' kept' : ' discarded');
+        b.textContent = `${r.die}:${r.val}`;
+        diceResults.appendChild(b);
+      });
+
+      acqRolls.forEach((v, idx) => {
+        const b = document.createElement('span');
+        b.className = 'die-badge' + (idx === bestAcqIdx ? ' kept' : ' discarded');
+        b.style.color = 'var(--text-dim)';
+        b.textContent = `d4:${v}`;
+        diceResults.appendChild(b);
+      });
+    });
+
+    card.append(hdr, diceRow, rollRow, diceResults);
+    c.appendChild(card);
+  });
+}
+
+window.addPlayer = () => {
+  const n = state.players.length + 1;
+  state.players.push({ name: `Player ${n}`, nameDie: 'd6', capDie: 'd6', occDie: '', acqTier: 0 });
+  state.trackerRows.push({ name: `Player ${n}`, fatigue: 0, injuries: 0 });
+  saveState(); renderPlayers(); renderTrackerRows();
+};
+
+function syncTrackerNames() {
+  state.players.forEach((p, i) => { if (state.trackerRows[i]) state.trackerRows[i].name = p.name; });
+  renderTrackerRows();
+}
+
+// ── CONTEST — Outcome Tracker ─────────────────────────────────────────────────
+function renderTrackerRows() {
+  const c = document.getElementById('outcome-tracker');
+  c.innerHTML = '';
+  state.trackerRows.forEach((row, i) => {
+    const tr = document.createElement('div');
+    tr.className = 'tracker-row';
+
+    const name = document.createElement('div');
+    name.className = 'tracker-name';
+    name.textContent = row.name;
+
+    const fatigueDiv = document.createElement('div');
+    fatigueDiv.className = 'fatigue-circles';
+    const fLabel = document.createElement('span');
+    fLabel.className = 'tracker-label';
+    fLabel.textContent = 'Fatigue';
+    fatigueDiv.appendChild(fLabel);
+    for (let f = 0; f < 3; f++) {
+      const btn = document.createElement('button');
+      btn.className = 'circle-btn' + (f < row.fatigue ? ' filled' : '');
+      btn.addEventListener('click', () => {
+        row.fatigue = f < row.fatigue ? f : f + 1;
+        saveState(); renderTrackerRows();
+      });
+      fatigueDiv.appendChild(btn);
+    }
+
+    const injuryDiv = document.createElement('div');
+    injuryDiv.className = 'injury-boxes';
+    const iLabel = document.createElement('span');
+    iLabel.className = 'tracker-label';
+    iLabel.textContent = 'Injury';
+    injuryDiv.appendChild(iLabel);
+    for (let j = 0; j < 4; j++) {
+      const btn = document.createElement('button');
+      btn.className = 'box-btn' + (j < row.injuries ? ' filled' : '') + (j === 3 ? ' death' : '');
+      btn.title = j === 3 ? 'DEATH' : `Injury ${j + 1} — Advance`;
+      btn.addEventListener('click', () => {
+        row.injuries = j < row.injuries ? j : j + 1;
+        saveState(); renderTrackerRows();
+      });
+      injuryDiv.appendChild(btn);
+    }
+
+    const del = document.createElement('button');
+    del.className = 'btn btn-sm btn-ghost';
+    del.textContent = 'Remove';
+    del.addEventListener('click', () => {
+      state.trackerRows.splice(i, 1);
+      saveState(); renderTrackerRows();
+    });
+
+    tr.append(name, fatigueDiv, injuryDiv, del);
+    c.appendChild(tr);
+  });
+}
+
+window.addTrackerRow = () => {
+  state.trackerRows.push({ name: 'Contestant', fatigue: 0, injuries: 0 });
+  saveState(); renderTrackerRows();
+};
+
+// ── PRODUCTION BIBLE ─────────────────────────────────────────────────────────
+const CAST_B_NPCS = [
+  {
+    name: 'Callisto', role: 'Telemarketer', alliance: 'Reborn',
+    baseDie: 'd6',
+    traits: [
+      { name: 'Reborn', die: 'd10' },
+      { name: 'Zealous', die: 'd8' },
+      { name: 'Insightful', die: 'd8' },
+      { name: 'Persuasive', die: 'd8' },
+    ],
+    special: 'Chosen — first apparent death she reappears alive',
+    color: '#e8a02a',
+  },
+  {
+    name: 'Pratima', role: 'College Administrator', alliance: 'Reborn',
+    baseDie: 'd6',
+    traits: [
+      { name: 'Loyal', die: 'd8' },
+      { name: 'Skeptical', die: 'd8' },
+    ],
+    special: '',
+    color: '#e8a02a',
+  },
+  {
+    name: 'Galloway', role: 'Failed Entrepreneur', alliance: 'Tontine',
+    baseDie: 'd6',
+    traits: [
+      { name: 'Proud', die: 'd6' },
+      { name: 'Obsessed', die: 'd12' },
+      { name: 'Daring', die: 'd10' },
+    ],
+    special: '',
+    color: '#44aa88',
+  },
+  {
+    name: 'Sunday', role: 'Crossfit Trainer', alliance: 'Alpha Alliance',
+    baseDie: 'd8',
+    traits: [
+      { name: 'Competitive', die: 'd8' },
+      { name: 'Muscular', die: 'd10' },
+      { name: 'Dismissive', die: 'd6' },
+    ],
+    special: '',
+    color: '#4488cc',
+  },
+  {
+    name: 'Burchard', role: 'Fixer', alliance: 'Roaming',
+    baseDie: 'd8',
+    traits: [
+      { name: 'Unassuming', die: 'd10' },
+      { name: 'Placid', die: 'd10' },
+      { name: 'Calculating', die: 'd12' },
+      { name: 'Ruthless', die: 'd12', dangerous: true },
+    ],
+    special: 'Always on the periphery — if left unchecked, opponents gain Advantage in Phase Two',
+    color: '#cc44cc',
+  },
+  {
+    name: 'Nazanin', role: 'Pro Soccer Player', alliance: 'Alpha Alliance',
+    baseDie: 'd8',
+    traits: [
+      { name: 'Loyal', die: 'd8' },
+      { name: 'Disciplined', die: 'd8' },
+      { name: 'Powerful', die: 'd8' },
+    ],
+    special: 'Voice of reason — if killed before Sunday, Alpha Alliance becomes extreme',
+    color: '#4488cc',
+  },
+  {
+    name: 'Graves', role: 'Former CFO', alliance: 'Tontine',
+    baseDie: 'd6',
+    traits: [
+      { name: 'Aloof', die: 'd6' },
+      { name: 'Desperate', die: 'd6' },
+      { name: 'Indignant', die: 'd6' },
+    ],
+    special: 'Takes over Tontine if Galloway dies — miserable and entitled',
+    color: '#44aa88',
+  },
+  {
+    name: 'The Reborn Alliance', role: 'Alliance', alliance: 'Reborn',
+    baseDie: 'd8',
+    traits: [
+      { name: 'Fervent', die: 'd10' },
+      { name: 'Fearless', die: 'd10' },
+      { name: 'Joyous', die: 'd8' },
+    ],
+    special: '',
+    color: '#e8a02a',
+  },
+  {
+    name: 'The Tontine', role: 'Alliance', alliance: 'Tontine',
+    baseDie: 'd8',
+    traits: [
+      { name: 'Focused', die: 'd10' },
+      { name: 'High-Strung', die: 'd10' },
+      { name: 'Fierce', die: 'd10' },
+    ],
+    special: '',
+    color: '#44aa88',
+  },
+  {
+    name: 'The Alpha Alliance', role: 'Alliance', alliance: 'Alpha Alliance',
+    baseDie: 'd10',
+    traits: [
+      { name: 'Strong', die: 'd10' },
+      { name: 'Unrelenting', die: 'd10' },
+      { name: 'Team Players', die: 'd8' },
+    ],
+    special: '',
+    color: '#4488cc',
+  },
+  {
+    name: 'Incident Response Units', role: 'Production Security', alliance: 'Production',
+    baseDie: 'd10',
+    traits: [
+      { name: 'Paramilitary', die: 'd10' },
+      { name: 'Mentally Conditioned', die: 'd10', dangerous: true },
+    ],
+    special: 'Restricted — deployed by Production only',
+    color: '#cc44cc',
+  },
+];
+
+const OPEN_QUESTIONS = [
+  'Is Callisto a fraud or did she truly become healed by the island? Is there truth to her message?',
+  "Pratima doesn't really believe in the Reborn, but she's staunchly loyal to Callisto. What did Callisto do to earn her unwavering trust?",
+  'Can Sunday and the "alphas" be turned into staunch allies, or will their competitive nature bring them to a dark end?',
+  'Does the Tontine have any humanity left, or are they too far gone in pursuit of the money?',
+  "Is Burchard secretly working for Deathmatch Island Production, or is he just a troublemaker? What's his goal?",
+];
+
+function renderNpcRoster() {
+  const c = document.getElementById('npc-roster');
+  c.innerHTML = '';
+  CAST_B_NPCS.forEach(npc => {
+    const row = document.createElement('div');
+    row.style.cssText = 'border-bottom:1px solid var(--border);padding:10px 0;';
+
+    const nameRow = document.createElement('div');
+    nameRow.className = 'flex mb-8';
+    nameRow.style.gap = '10px';
+
+    const name = document.createElement('span');
+    name.style.cssText = `font-weight:bold;font-size:13px;color:${npc.color};flex:1;`;
+    name.textContent = npc.name;
+
+    const role = document.createElement('span');
+    role.style.cssText = 'font-size:11px;color:var(--text-dim);';
+    role.textContent = npc.role;
+
+    const baseBadge = document.createElement('span');
+    baseBadge.className = 'die-badge';
+    baseBadge.textContent = npc.baseDie;
+
+    nameRow.append(name, role, baseBadge);
+
+    const traitsRow = document.createElement('div');
+    traitsRow.className = 'flex-wrap';
+    traitsRow.style.gap = '6px';
+
+    npc.traits.forEach(t => {
+      const badge = document.createElement('span');
+      badge.className = 'die-badge';
+      badge.style.fontSize = '11px';
+      if (t.dangerous) badge.style.color = 'var(--danger)';
+      badge.textContent = `${t.name} ${t.die}${t.dangerous ? ' !' : ''}`;
+      traitsRow.appendChild(badge);
+    });
+
+    row.append(nameRow, traitsRow);
+
+    if (npc.special) {
+      const note = document.createElement('div');
+      note.style.cssText = 'font-size:11px;color:var(--text-dim);margin-top:6px;border-left:2px solid var(--border);padding-left:8px;';
+      note.textContent = npc.special;
+      row.appendChild(note);
+    }
+
+    c.appendChild(row);
+  });
+}
+
+function renderOpenQuestions() {
+  const c = document.getElementById('open-questions');
+  c.innerHTML = '';
+  OPEN_QUESTIONS.forEach((q, i) => {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'margin-bottom:14px;';
+
+    const label = document.createElement('div');
+    label.style.cssText = 'font-size:10px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;';
+    label.textContent = `Q${i + 1}`;
+
+    const text = document.createElement('div');
+    text.style.cssText = 'font-size:12px;color:var(--text);margin-bottom:6px;line-height:1.6;';
+    text.textContent = q;
+
+    const answer = document.createElement('textarea');
+    answer.rows = 2;
+    answer.placeholder = 'Answer...';
+    answer.value = state.prodAnswers?.[i] ?? '';
+    answer.addEventListener('input', e => {
+      if (!state.prodAnswers) state.prodAnswers = [];
+      state.prodAnswers[i] = e.target.value;
+      saveState();
+    });
+
+    wrap.append(label, text, answer);
+    c.appendChild(wrap);
+  });
+}
+
+document.getElementById('host-name').addEventListener('input', e => {
+  state.hostName = e.target.value; saveState();
+});
+document.getElementById('host-notes').addEventListener('input', e => {
+  state.hostNotes = e.target.value; saveState();
+});
+document.getElementById('prod-notes').addEventListener('input', e => {
+  state.prodNotes = e.target.value; saveState();
+});
+
+// ── NODES ─────────────────────────────────────────────────────────────────────
+const NODES = [
+  {
+    num: 1, name: 'Fishing Village', dl: '+4', type: 'risky', typeLabel: 'RISKY',
+    situation: 'Cast encounter. Fishing community tense with island survival politics.',
+    impressions: 'Salt-crusted nets, wooden docks, suspicious locals, smell of fish and smoke.',
+    rewards: ['N+1 Survival Gear', '2x Remington M870'],
+    secrets: [], notes: '',
+  },
+  {
+    num: 2, name: 'The Ravine', dl: '+4', type: 'beast', typeLabel: 'Challenge Beast',
+    situation: 'Physical traverse of a deep ravine. EXHAUSTING.',
+    impressions: 'Sheer rock walls, rope bridges in disrepair, distant rushing water below.',
+    rewards: ['N+1 Close Combat', 'N Climbing Gear'],
+    secrets: [], notes: '',
+  },
+  {
+    num: 3, name: 'Blinking Light', dl: '+5', type: 'redacted', typeLabel: 'REDACTED',
+    situation: 'REDACTED contest. Restricted access.',
+    impressions: 'A structure with a rhythmically blinking signal light visible from across the island.',
+    rewards: ['N REDACTED T1', '2x REDACTED T2', '2x Walther P99', '1x Hyundai Pony', '1x Classified Map Island 1'],
+    secrets: ['Black slime watercooler inside', 'Corpse resembling a competitor', 'Switch that turns off the blinking light'],
+    notes: '',
+  },
+  {
+    num: 4, name: 'White Water', dl: '+5', type: 'beast', typeLabel: 'Challenge Beast',
+    situation: 'Whitewater rapids crossing. EXHAUSTING.',
+    impressions: 'Roaring current, slippery rocks, spray in the air, pure adrenaline.',
+    rewards: ['N+1 Small Luxuries', '1x Remington M870', '2x M67 Grenades'],
+    secrets: [], notes: '',
+  },
+  {
+    num: 5, name: 'Radio Mast', dl: '+3', type: 'cast', typeLabel: 'Cast Encounter',
+    situation: 'Broadcast tower. Cast encounter.',
+    impressions: 'Tall metal lattice tower, humming equipment, panoramic view of the whole island.',
+    rewards: ['1x Walther P99', '2x Climbing Gear'],
+    secrets: [],
+    notes: 'Panoramic view grants d8 Advantage for Scout action.',
+  },
+  {
+    num: 6, name: 'Industrial Port', dl: '+4', type: 'risky', typeLabel: 'RISKY',
+    situation: 'Working port with heavy machinery and dangerous cast factions. RISKY cast encounter.',
+    impressions: 'Rusting cranes, container stacks, diesel fumes, the groan of machinery.',
+    rewards: ['N+1 Survival Gear', '1x Remington M870', '1x FAMAS', '1x Battered Pickup Truck'],
+    secrets: [], notes: '',
+  },
+  {
+    num: 7, name: 'The House', dl: '+4', type: 'cast', typeLabel: 'Cast Encounter',
+    situation: 'Domestic setting with cast NPC encounter.',
+    impressions: 'Surprisingly intact family home, warm kitchen smell, lived-in mess.',
+    rewards: ['N Small Luxuries'],
+    secrets: [],
+    notes: 'Kitchen restores 1 Fatigue.',
+  },
+  {
+    num: 8, name: 'Crashed Plane', dl: '+3', type: 'cast', typeLabel: 'Cast Encounter',
+    situation: 'Wreckage site with a dead woman holding a REDACTED acquisition. Cast encounter.',
+    impressions: 'Twisted fuselage, scattered luggage, eerie silence, overgrown wreckage.',
+    rewards: ['2x Recon Gear', '2x Survival Gear', '1x REDACTED T2'],
+    secrets: ['Dead woman has a REDACTED acquisition on her person'],
+    notes: '',
+  },
+  {
+    num: 9, name: 'Sanctuary (McMansions)', dl: '+5', type: 'risky', typeLabel: 'RISKY',
+    situation: 'Gated community in decay. Dangerous cast factions have claimed it. RISKY.',
+    impressions: 'Overgrown McMansions, broken fountains, territorial graffiti, tension in the air.',
+    rewards: ['N Walther P99', 'N Small Luxuries'],
+    secrets: [], notes: '',
+  },
+  {
+    num: 10, name: 'Lighthouse', dl: '+5', type: 'redacted', typeLabel: 'REDACTED',
+    situation: 'REDACTED contest. Restricted access.',
+    impressions: 'Tall lighthouse, beam sweeping the sea, chemical smells drifting from within.',
+    rewards: ['N+1 REDACTED T1', '1x REDACTED T2', 'N Climbing Gear', '1x Classified Map Island 1'],
+    secrets: ['Room-sized computer installation', 'Mould laboratory', 'Island 1 replica with transmitter cockroaches'],
+    notes: '',
+  },
+  {
+    num: 11, name: 'Playground', dl: '+5', type: 'beast', typeLabel: 'Challenge Beast',
+    situation: 'Floor is Lava contest. EXHAUSTING.',
+    impressions: 'Rusting playground equipment repurposed as an obstacle course, chaotic energy.',
+    rewards: ['N Horton Hunter Crossbow', 'N Small Luxuries'],
+    secrets: [], notes: '',
+  },
+  {
+    num: 12, name: 'Apartment Blocks', dl: '+4', type: 'risky', typeLabel: 'RISKY',
+    situation: 'Dense residential area with hostile occupants. RISKY cast encounter.',
+    impressions: 'Concrete towers, broken windows, laundry lines, people watching from above.',
+    rewards: ['N Small Luxuries', '1x Remington M870', '1x PSG-1 Sniper Rifle'],
+    secrets: [], notes: '',
+  },
+  {
+    num: 13, name: 'Compound', dl: '+5', type: 'redacted', typeLabel: 'REDACTED',
+    situation: 'High-security compound. REDACTED contest. Restricted access.',
+    impressions: 'High walls, guard posts, official insignia, unmarked vehicles.',
+    rewards: ['N REDACTED T1', 'N REDACTED T2', '1x UAZ-469', '1x Classified Map Island 2'],
+    secrets: ['Briefcase of cash', 'Political dossiers', 'Room with chair and drain', 'Head-of-state office with two-way mirror'],
+    notes: '',
+  },
+  {
+    num: 14, name: 'Stadium', dl: '+6', type: 'beast', typeLabel: 'Challenge Beast',
+    situation: 'Capture the Flag contest. EXHAUSTING. Highest danger level on the island.',
+    impressions: 'Massive decaying sports stadium, terraces collapsed, field overgrown, echoing silence.',
+    rewards: ['N Walther P99', '1x Remington M870', '1x FAMAS'],
+    secrets: [], notes: '',
+  },
+  {
+    num: 15, name: 'VIP Landing Area', dl: '—', type: 'special', typeLabel: 'No Contest',
+    situation: 'Secret landing zone. Only accessible with Classified Map Island 1.',
+    impressions: 'Sterile, maintained, out-of-place — signs of very recent use.',
+    rewards: ['N REDACTED T1', 'N Walther P99', 'N Small Luxuries', '1x Golf Cart'],
+    secrets: [
+      'Monitor wall: d10 Advantage for Scout',
+      'Audience figures dating to 1892 — all competitors gain +1 REDACTED die',
+    ],
+    notes: 'Only reachable with Classified Map Island 1 or via the Tunnels.',
+  },
+  {
+    num: 16, name: 'Tunnels', dl: '—', type: 'special', typeLabel: 'Passage',
+    situation: 'Not a standard node. Underground passage connecting key locations.',
+    impressions: 'Dark tunnels, dripping water, echoing footsteps.',
+    rewards: [],
+    secrets: [],
+    notes: 'Connects VIP Landing Area to Compound and Apartment Blocks. Bypasses Compound contest if arriving via tunnels.',
+  },
+];
+
+function renderNodes() {
+  const c = document.getElementById('nodes-list');
+  c.innerHTML = '';
+  NODES.forEach(node => {
+    const card = document.createElement('div');
+    card.className = 'node-card';
+
+    const hdr = document.createElement('div');
+    hdr.className = 'node-header';
+    hdr.innerHTML = `
+      <span class="node-num">${node.num}.</span>
+      <span class="node-name">${node.name}</span>
+      <span class="node-dl">${node.dl}</span>
+      <span class="node-type ${node.type}">${node.typeLabel}</span>
+      <span class="node-chevron">▼</span>
+    `;
+
+    const body = document.createElement('div');
+    body.className = 'node-body';
+
+    let html = '';
+    if (node.situation) html += `<div class="node-section"><div class="node-section-title">Situation</div><p>${node.situation}</p></div>`;
+    if (node.impressions) html += `<div class="node-section"><div class="node-section-title">Impressions</div><p>${node.impressions}</p></div>`;
+    if (node.rewards.length) html += `<div class="node-section"><div class="node-section-title">Rewards</div><ul>${node.rewards.map(r => `<li>${r}</li>`).join('')}</ul></div>`;
+    if (node.secrets.length) html += `<div class="node-section"><div class="node-section-title">Secrets</div><ul>${node.secrets.map(s => `<li>${s}</li>`).join('')}</ul></div>`;
+    if (node.notes) html += `<div class="node-section"><div class="node-section-title">Notes</div><div class="node-note">${node.notes}</div></div>`;
+    body.innerHTML = html;
+
+    // Read-aloud block
+    const raSection = document.createElement('div');
+    raSection.className = 'node-section';
+    const raLabel = document.createElement('div');
+    raLabel.className = 'read-aloud-label';
+    raLabel.textContent = 'Read Aloud';
+    const raText = document.createElement('div');
+    raText.className = 'read-aloud';
+    const raEdit = document.createElement('textarea');
+    raEdit.className = 'read-aloud-edit';
+    raEdit.placeholder = 'Write the read-aloud description for this location...';
+    const saved = state.nodeReadAloud?.[node.num] ?? '';
+    raText.textContent = saved || 'No description yet. Click Edit to add one.';
+    if (!saved) raText.style.opacity = '0.4';
+    raEdit.value = saved;
+    const raBtn = document.createElement('button');
+    raBtn.className = 'btn btn-sm btn-ghost';
+    raBtn.style.marginTop = '6px';
+    raBtn.textContent = 'Edit';
+    raBtn.addEventListener('click', () => {
+      const editing = raEdit.style.display === 'block';
+      raEdit.style.display = editing ? 'none' : 'block';
+      raText.style.display = editing ? 'block' : 'none';
+      raBtn.textContent = editing ? 'Edit' : 'Done';
+      if (editing) {
+        const val = raEdit.value;
+        if (!state.nodeReadAloud) state.nodeReadAloud = {};
+        state.nodeReadAloud[node.num] = val;
+        raText.textContent = val || 'No description yet. Click Edit to add one.';
+        raText.style.opacity = val ? '1' : '0.4';
+        saveState();
+      }
+    });
+    raSection.append(raLabel, raText, raEdit, raBtn);
+    body.appendChild(raSection);
+
+    hdr.addEventListener('click', () => {
+      const open = body.classList.toggle('open');
+      hdr.classList.toggle('open', open);
+      hdr.querySelector('.node-chevron').textContent = open ? '▲' : '▼';
+    });
+
+    card.append(hdr, body);
+    c.appendChild(card);
+  });
+}
+
+let allExpanded = false;
+window.toggleAllNodes = () => {
+  allExpanded = !allExpanded;
+  document.querySelectorAll('.node-body').forEach(b => b.classList.toggle('open', allExpanded));
+  document.querySelectorAll('.node-header').forEach(h => h.classList.toggle('open', allExpanded));
+  document.querySelectorAll('.node-chevron').forEach(c => c.textContent = allExpanded ? '▲' : '▼');
+  document.getElementById('expand-all-btn').textContent = allExpanded ? 'Collapse All' : 'Expand All';
+};
+
+// ── renderAll ─────────────────────────────────────────────────────────────────
+function renderAll() {
+  document.getElementById('session-notes').value = state.sessionNotes;
+  document.getElementById('session-log').value = state.sessionLog ?? '';
+  document.getElementById('dl-modifier').value = state.dlModifier;
+  document.getElementById('dl-base-override').value = state.dlBaseOverride ?? '';
+  updateDL();
+  document.querySelectorAll('#island-selector button')
+    .forEach(b => b.classList.toggle('active', parseInt(b.dataset.value) === state.island));
+  document.querySelectorAll('#phase-selector button')
+    .forEach(b => b.classList.toggle('active', b.dataset.value === state.phase));
+  renderSlots('cast-slots', state.castSlots);
+  renderSlots('docs-island-slots', state.docsIsland);
+  renderSlots('docs-cast-slots', state.docsCast);
+  renderSlots('docs-other-slots', state.docsOther);
+  renderNpcTraits();
+  renderPlayers();
+  renderTrackerRows();
+  renderNpcRoster();
+  renderOpenQuestions();
+  document.getElementById('host-name').value = state.hostName ?? '';
+  document.getElementById('host-notes').value = state.hostNotes ?? '';
+  document.getElementById('prod-notes').value = state.prodNotes ?? '';
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+renderAll();
+renderNodes();
+</script>
+</body>
+</html>

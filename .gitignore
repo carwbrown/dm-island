@@ -1,0 +1,4 @@
+Deathmatch-Island/
+private/session-log.md
+private/characters/*
+!private/characters/.gitkeep
